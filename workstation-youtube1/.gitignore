@@ -1,24 +1,111 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+import { useState } from "react";
+import "./App.css";
 
-node_modules
-dist
-dist-ssr
-*.local
+function App() {
+  // 현재 선택된 큰 카테고리 상태
+  const [activeCategory, setActiveCategory] = useState(null);
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+  // 카테고리별 세부 메뉴
+  const menus = {
+    planning: [
+      "콘셉트 기획",
+      "참고자료 조사",
+      "트렌드 분석",
+      "아이디어 정리",
+    ],
+
+    pre: [
+      "의류 도식화 / 패턴 생성",
+      "작업지시서 생성 (도식화 + 패턴 포함)",
+      "스크립트 작성",
+      "촬영 구성표 생성",
+    ],
+
+    production: [
+      "이미지 생성",
+      "쇼츠 이미지·문구 자동 생성",
+      "음향/효과음 추천",
+      "세트·컷 구성 확인",
+    ],
+
+    publishing: [
+      "썸네일 생성",
+      "제목 자동 생성",
+      "설명글 자동 생성",
+      "업로드 자동화",
+    ],
+
+    marketing: [
+      "SNS 홍보 문구 생성",
+      "태그 추천",
+      "플랫폼별 발행 예약",
+    ],
+
+    analysis: [
+      "성과 분석",
+      "채널 진단",
+      "문제 원인 분석",
+      "개선 계획 추천",
+    ],
+  };
+
+  // 카테고리 클릭 시 실행되는 함수
+  const handleCategoryClick = (category) => {
+    setActiveCategory(category);
+  };
+
+  return (
+    <div className="container">
+      <h1>Youtube Workstation</h1>
+
+      {/* 상단 카테고리 메뉴 */}
+      <div className="category-buttons">
+        <button onClick={() => handleCategoryClick("planning")}>
+          기획
+        </button>
+        <button onClick={() => handleCategoryClick("pre")}>
+          프리프로덕션
+        </button>
+        <button onClick={() => handleCategoryClick("production")}>
+          프로덕션
+        </button>
+        <button onClick={() => handleCategoryClick("publishing")}>
+          퍼블리싱
+        </button>
+        <button onClick={() => handleCategoryClick("marketing")}>
+          홍보
+        </button>
+        <button onClick={() => handleCategoryClick("analysis")}>
+          분석
+        </button>
+      </div>
+
+      {/* 세부 메뉴 (카테고리 클릭 시 표시) */}
+      {activeCategory && (
+        <div className="submenu">
+          <h2>
+            📌 현재 선택:{" "}
+            {{
+              planning: "기획",
+              pre: "프리프로덕션",
+              production: "프로덕션",
+              publishing: "퍼블리싱",
+              marketing: "홍보",
+              analysis: "분석",
+            }[activeCategory]}
+          </h2>
+
+          <ul>
+            {menus[activeCategory].map((item, index) => (
+              <li key={index} className="submenu-item">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
