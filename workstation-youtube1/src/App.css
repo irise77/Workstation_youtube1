@@ -1,107 +1,72 @@
 :root {
-  --bg: #f8f9fb;
+  --bg: #f6f8fb;
   --card: #ffffff;
   --primary: #4f7cff;
-  --muted: #666;
-  --gap: 16px;
-  color-scheme: light;
+  --muted: #6b7280;
+  --gap: 14px;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pretendard", "Noto Sans KR", sans-serif;
+  font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Pretendard", "Noto Sans KR", sans-serif;
   background: var(--bg);
-  color: #222;
+  color: #111827;
 }
 
-/* container */
+/* 컨테이너 */
 .container {
   max-width: 1200px;
   margin: 28px auto;
   padding: 20px;
 }
 
-/* title */
-h1 { text-align: center; margin-bottom: 20px; }
+/* 제목 */
+h1 { text-align: center; margin-bottom: 18px; }
 
-/* category buttons */
-.category-buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 18px;
-}
+/* 카테고리 버튼 */
+.category-buttons { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:12px; }
 .category-buttons button {
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid #e6e9ef;
-  background: white;
-  cursor: pointer;
-  transition: all .14s ease;
+  padding:10px 14px; border-radius:10px; border:1px solid #e6eefc; background:#fff; cursor:pointer;
 }
 .category-buttons button:hover { transform: translateY(-3px); }
-.category-buttons .active {
-  background: var(--primary);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(79,124,255,0.18);
-  border-color: rgba(0,0,0,0.06);
-}
+.category-buttons .active { background:var(--primary); color:#fff; box-shadow:0 8px 24px rgba(79,124,255,0.12); }
 
-/* main grid */
-.main-area {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 20px;
-  align-items: start;
-}
+/* 메인 그리드 */
+.main-area { display: grid; grid-template-columns: 320px 1fr; gap:18px; align-items:start; }
 
-/* submenu area */
-.submenu { background: var(--card); padding: 18px; border-radius: 12px; border: 1px solid #eef2f6; }
-.submenu h2 { margin: 0 0 12px 0; font-size: 16px; }
-.submenu-list { display: flex; flex-direction: column; gap: 10px; }
-.submenu-item {
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #eef2f6;
-  background: #fff;
-  cursor: pointer;
-}
-.submenu-item:hover { transform: translateX(6px); background: #f6fbff; }
-.submenu-item.active { background: var(--primary); color: white; font-weight: 600; box-shadow: 0 6px 18px rgba(79,124,255,0.14); }
+/* 서브메뉴 */
+.submenu { background: var(--card); padding:16px; border-radius:12px; border:1px solid #eef4ff; }
+.submenu h2 { margin:0 0 10px 0; font-size:16px; }
+.submenu-list { display:flex; flex-direction:column; gap:10px; }
+.submenu-item { text-align:left; padding:10px 12px; border-radius:8px; border:1px solid #eef4ff; background:#fff; cursor:pointer; }
+.submenu-item:hover { background:#f7fbff; transform: translateX(6px); }
+.submenu-item.active { background:var(--primary); color:#fff; font-weight:600; box-shadow:0 8px 18px rgba(79,124,255,0.12); }
 
-/* content area */
-.content-area .placeholder { background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #eef2f6; }
-.content-box {
-  background: var(--card);
-  border-radius: 12px;
-  padding: 18px;
-  border: 1px solid #eef2f6;
-}
+/* 콘텐츠 영역 */
+.content-area .placeholder, .placeholder { background:var(--card); padding:16px; border-radius:10px; border:1px solid #eef4ff; }
+.content-box { background:var(--card); padding:16px; border-radius:10px; border:1px solid #eef4ff; }
 .content-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-.content-header h3 { margin:0; }
 
-/* form grid */
-.form-grid { display: grid; grid-template-columns: 1fr 360px; gap: 18px; }
-.form-column label { display:block; font-size:13px; color:var(--muted); margin:12px 0 6px; }
+/* 폼 레이아웃 */
+.form-grid { display:grid; grid-template-columns: 1fr 360px; gap:16px; }
+.form-column label { display:block; font-size:13px; color:var(--muted); margin:8px 0 6px; }
 .form-column input[type="text"], .form-column textarea {
-  width:100%; padding:10px; border-radius:8px; border:1px solid #e6e9ef; background:#fff;
+  width:100%; padding:10px; border-radius:8px; border:1px solid #e6eefc; background:#fff;
 }
-.form-column textarea { min-height:120px; resize: vertical; }
-.button-row { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
-.button-row button { padding:8px 12px; border-radius:8px; border:1px solid #dfe6ff; background:#f6f9ff; cursor:pointer; }
+.form-column textarea { min-height:120px; resize:vertical; }
 
-/* preview */
+.button-row { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+.button-row button { padding:8px 12px; border-radius:8px; border:1px solid rgba(79,124,255,0.12); background:#f6f9ff; cursor:pointer; }
+
+/* 미리보기 */
 .preview-pane { background:#fbfdff; border:1px dashed #e6eefc; padding:12px; border-radius:8px; }
-.preview-pane h4 { margin:0 0 8px; }
+.preview-pane h4 { margin:0 0 8px 0; }
 .preview-image img { max-width:100%; border-radius:6px; display:block; margin-top:8px; }
 
-/* small screens */
+/* 반응형 */
 @media (max-width: 920px) {
   .main-area { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
-  .preview-column { order: 2; }
 }
