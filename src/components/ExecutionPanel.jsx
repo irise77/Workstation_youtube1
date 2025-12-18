@@ -4,27 +4,26 @@ function ExecutionPanel({ activeSubmenu }) {
   const [inputValue, setInputValue] = useState("");
 
   const handleRun = () => {
+    console.log("실행 버튼 클릭됨");
     console.log("현재 서브메뉴:", activeSubmenu);
     console.log("입력값:", inputValue);
   };
 
   return (
-    <div className="execution-panel">
-      <h3>🛠 실행 영역</h3>
-
-      <p>
-        현재 작업: <strong>{activeSubmenu}</strong>
-      </p>
+    <div>
+      <h2>{activeSubmenu}</h2>
 
       <textarea
         placeholder="여기에 내용을 입력하세요"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
-        rows={6}
-        style={{ width: "100%", marginBottom: "12px" }}
+        rows={8}
+        style={{ width: "100%" }}
       />
 
-      <button onClick={handleRun}>실행</button>
+      <button onClick={handleRun} style={{ marginTop: "12px" }}>
+        실행
+      </button>
     </div>
   );
 }

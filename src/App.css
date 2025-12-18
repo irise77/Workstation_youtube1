@@ -1,72 +1,102 @@
-:root {
-  --bg: #f6f8fb;
-  --card: #ffffff;
-  --primary: #4f7cff;
-  --muted: #6b7280;
-  --gap: 14px;
+/* 전체 래퍼 */
+.app-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Pretendard", "Noto Sans KR", sans-serif;
-  background: var(--bg);
-  color: #111827;
+/* =====================
+   상단 바
+===================== */
+.top-bar {
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+  background: #ffffff;
 }
 
-/* 컨테이너 */
-.container {
-  max-width: 1200px;
-  margin: 28px auto;
-  padding: 20px;
+.logo {
+  margin: 0 0 8px 0;
+  font-size: 20px;
 }
 
-/* 제목 */
-h1 { text-align: center; margin-bottom: 18px; }
+/* 메인 메뉴 버튼 */
+.category-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
-/* 카테고리 버튼 */
-.category-buttons { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:12px; }
 .category-buttons button {
-  padding:10px 14px; border-radius:10px; border:1px solid #e6eefc; background:#fff; cursor:pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  cursor: pointer;
 }
-.category-buttons button:hover { transform: translateY(-3px); }
-.category-buttons .active { background:var(--primary); color:#fff; box-shadow:0 8px 24px rgba(79,124,255,0.12); }
 
-/* 메인 그리드 */
-.main-area { display: grid; grid-template-columns: 320px 1fr; gap:18px; align-items:start; }
-
-/* 서브메뉴 */
-.submenu { background: var(--card); padding:16px; border-radius:12px; border:1px solid #eef4ff; }
-.submenu h2 { margin:0 0 10px 0; font-size:16px; }
-.submenu-list { display:flex; flex-direction:column; gap:10px; }
-.submenu-item { text-align:left; padding:10px 12px; border-radius:8px; border:1px solid #eef4ff; background:#fff; cursor:pointer; }
-.submenu-item:hover { background:#f7fbff; transform: translateX(6px); }
-.submenu-item.active { background:var(--primary); color:#fff; font-weight:600; box-shadow:0 8px 18px rgba(79,124,255,0.12); }
-
-/* 콘텐츠 영역 */
-.content-area .placeholder, .placeholder { background:var(--card); padding:16px; border-radius:10px; border:1px solid #eef4ff; }
-.content-box { background:var(--card); padding:16px; border-radius:10px; border:1px solid #eef4ff; }
-.content-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-
-/* 폼 레이아웃 */
-.form-grid { display:grid; grid-template-columns: 1fr 360px; gap:16px; }
-.form-column label { display:block; font-size:13px; color:var(--muted); margin:8px 0 6px; }
-.form-column input[type="text"], .form-column textarea {
-  width:100%; padding:10px; border-radius:8px; border:1px solid #e6eefc; background:#fff;
+.category-buttons button.active {
+  background: #0078ff;
+  color: #fff;
+  border-color: #0078ff;
 }
-.form-column textarea { min-height:120px; resize:vertical; }
 
-.button-row { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
-.button-row button { padding:8px 12px; border-radius:8px; border:1px solid rgba(79,124,255,0.12); background:#f6f9ff; cursor:pointer; }
+/* =====================
+   본문 레이아웃
+===================== */
+.main-layout {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+}
 
-/* 미리보기 */
-.preview-pane { background:#fbfdff; border:1px dashed #e6eefc; padding:12px; border-radius:8px; }
-.preview-pane h4 { margin:0 0 8px 0; }
-.preview-image img { max-width:100%; border-radius:6px; display:block; margin-top:8px; }
+/* =====================
+   서브메뉴 (폭 줄임)
+===================== */
+.submenu-area {
+  width: 220px;            /* 🔥 기존 260 → 220 */
+  border-right: 1px solid #ddd;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fafafa;
+  flex-shrink: 0;          /* 절대 줄어들지 않게 */
+}
 
-/* 반응형 */
-@media (max-width: 920px) {
-  .main-area { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
+.submenu-item {
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.submenu-item.active {
+  background: #0078ff;
+  color: white;
+  border-color: #0078ff;
+}
+
+/* =====================
+   실행 영역 (확장 핵심)
+===================== */
+.execution-area {
+  flex: 1;                 /* 🔥 남은 공간 전부 사용 */
+  width: 100%;
+  padding: 16px;           /* 패딩 축소 */
+  overflow-y: auto;
+  background: #f5f7fa;
+}
+
+/* ExecutionPanel 내부가 꽉 차도록 */
+.execution-area > * {
+  width: 100%;
+}
+
+/* 서브메뉴 미선택 시 */
+.placeholder {
+  color: #888;
+  font-size: 16px;
 }
