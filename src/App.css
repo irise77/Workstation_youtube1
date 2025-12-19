@@ -1,102 +1,125 @@
-/* 전체 래퍼 */
-.app-wrapper {
-  height: 100vh;
+/* 전체 레이아웃이 깨지는 가장 큰 원인은 index.css의 body:flex 중앙정렬입니다.
+   App.css에서는 안전하게 박스 레이아웃을 강제합니다. */
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+}
+
+.app-header {
+  margin-bottom: 10px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  margin: 6px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* 상단 메뉴 */
+.top-menu {
   display: flex;
-  flex-direction: column;
-}
-
-/* =====================
-   상단 바
-===================== */
-.top-bar {
-  padding: 10px 20px;
-  border-bottom: 1px solid #ddd;
-  background: #ffffff;
-}
-
-.logo {
-  margin: 0 0 8px 0;
-  font-size: 20px;
-}
-
-/* 메인 메뉴 버튼 */
-.category-buttons {
-  display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
+  margin: 14px 0 18px;
 }
 
-.category-buttons button {
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
+.top-btn {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  background: #f8f8f8;
+  border-radius: 10px;
   cursor: pointer;
+  font-size: 14px;
 }
 
-.category-buttons button.active {
-  background: #0078ff;
-  color: #fff;
-  border-color: #0078ff;
-}
-
-/* =====================
-   본문 레이아웃
-===================== */
-.main-layout {
-  flex: 1;
-  display: flex;
-  width: 100%;
-  min-height: 0;
-}
-
-/* =====================
-   서브메뉴 (폭 줄임)
-===================== */
-.submenu-area {
-  width: 220px;            /* 🔥 기존 260 → 220 */
-  border-right: 1px solid #ddd;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: #fafafa;
-  flex-shrink: 0;          /* 절대 줄어들지 않게 */
-}
-
-.submenu-item {
-  padding: 8px 10px;
-  text-align: left;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background: #ffffff;
-  cursor: pointer;
-}
-
-.submenu-item.active {
-  background: #0078ff;
+.top-btn.is-active {
+  border-color: #1e6fff;
+  background: #1e6fff;
   color: white;
-  border-color: #0078ff;
 }
 
-/* =====================
-   실행 영역 (확장 핵심)
-===================== */
-.execution-area {
-  flex: 1;                 /* 🔥 남은 공간 전부 사용 */
+/* 본문 레이아웃 */
+.layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* 왼쪽 사이드바 */
+.sidebar {
+  width: 280px;
+  flex: 0 0 280px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fafafa;
+}
+
+.sidebar-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.sub-btn {
   width: 100%;
-  padding: 16px;           /* 패딩 축소 */
-  overflow-y: auto;
-  background: #f5f7fa;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-/* ExecutionPanel 내부가 꽉 차도록 */
-.execution-area > * {
-  width: 100%;
+.sub-btn:hover {
+  background: #f3f7ff;
 }
 
-/* 서브메뉴 미선택 시 */
-.placeholder {
-  color: #888;
-  font-size: 16px;
+.sub-btn.is-active {
+  border-color: #1e6fff;
+  background: #1e6fff;
+  color: white;
+}
+
+/* 오른쪽 실행 패널 — 넓게! */
+.panel {
+  flex: 1 1 auto;
+  min-width: 0; /* flex 아이템 overflow 방지 */
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  padding: 16px;
+}
+
+/* 선택 전 안내 */
+.placeholder-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.placeholder-desc {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 모바일 */
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+  }
 }
